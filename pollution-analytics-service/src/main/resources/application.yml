@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: pollution-analytics-service
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    streams:
+      application-id: ${SPRING_KAFKA_STREAMS_APPLICATION_ID:pollution-analytics-app}
+      properties:
+        default.key.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+        default.value.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+        commit.interval.ms: 1000
+        cache.max.bytes.buffering: 0
+        processing.guarantee: at_least_once
+        topology.optimization: all
+        auto.offset.reset: earliest
+        # CONFIGURAÇÕES CRÍTICAS PARA TOLERÂNCIA A FALHAS
+        acceptable.recovery.lag: 10000
+        max.task.idle.ms: 0
+        # Desabilita falha por tópico ausente
+        default.deserialization.exception.handler: org.apache.kafka.streams.errors.LogAndContinueExceptionHandler
+    properties:
+      session.timeout.ms: 30000
+      heartbeat.interval.ms: 10000
+      metadata.max.age.ms: 5000
+
+server:
+  port: ${SERVER_PORT:8083}
+
+logging:
+  level:
+    root: INFO
+    org.apache.kafka: WARN
+    org.springframework.kafka: INFO
+    br.airquality: DEBUG

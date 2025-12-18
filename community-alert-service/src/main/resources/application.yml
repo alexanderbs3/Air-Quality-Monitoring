@@ -1,0 +1,16 @@
+  server:
+    port: 8080
+
+  spring:
+    kafka:
+      bootstrap-servers: kafka:29092
+      consumer:
+        group-id: alert-service-v1
+        auto-offset-reset: earliest
+        enable-auto-commit: false
+      listener:
+        ack-mode: manual_immediate
+
+  logging:
+    level:
+      br.com.airquality.alert: INFO

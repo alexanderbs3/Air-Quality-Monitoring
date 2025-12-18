@@ -1,0 +1,17 @@
+### Maven / Java
+target/                 # Exclui todos os diretórios 'target' (seja na raiz ou em subdiretórios)
+.mvn/                   # Exclui wrapper do Maven
+.idea/                  # Exclui diretórios do IDE (IntelliJ)
+.vscode/                # Exclui diretórios do IDE (VS Code)
+.settings/              # Exclui diretórios do IDE (Eclipse)
+.project
+.classpath
+
+### Logs e Cache
+*.log
+logs/
+tmp/
+
+### Sistema Operacional
+.DS_Store
+Thumbs.db

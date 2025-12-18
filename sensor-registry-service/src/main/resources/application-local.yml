@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    # A URL DEVE APONTAR PARA localhost:3306 (O MySQL exposto)
+    url: jdbc:mysql://localhost:3306/sensor_network?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: admin
+    password: admin123
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    # Correção: DDL-AUTO DEVE ESTAR NO NÍVEL DE 'HIBERNATE'
+    hibernate:
+      ddl-auto: create-drop # FORÇA A RECRIAÇÃO DA TABELA (CRUCIAL PARA RESOLVER O ERRO 500)
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true # <--- AQUI NÃO DEVE TER MAIS NENHUM DDL-AUTO
+          # A linha 'ddl-auto: create-drop' duplicada foi removida ou corrigida
+
+server:
+  port: 8081
+
+logging:
+  level:
+    br.airquality: DEBUG

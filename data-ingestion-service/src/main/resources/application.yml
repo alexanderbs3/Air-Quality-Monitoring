@@ -1,0 +1,21 @@
+server:
+  port: 8080
+
+spring:
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:kafka:29092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: 1
+      retries: 3
+
+mqtt:
+  broker:
+    host: ${MQTT_BROKER_HOST:mqtt-broker}
+    port: ${MQTT_BROKER_PORT:1883}
+
+logging:
+  level:
+    br.airquality: DEBUG
+    org.springframework.kafka: INFO

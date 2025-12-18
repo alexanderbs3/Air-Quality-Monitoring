@@ -1,0 +1,18 @@
+# IDE
+.idea/
+
+# Build
+target/
+*/target/
+
+# Docker
+*.log
+
+# Credenciais
+firebase-credentials.json
+
+# Backups
+backups/
+
+# SO
+.DS_Store
