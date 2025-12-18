@@ -16,3 +16,6 @@ backups/
 
 # SO
 .DS_Store
+
+# Binários
+*.jar
